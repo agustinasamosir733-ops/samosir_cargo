@@ -105,10 +105,28 @@ See [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) for step-by-step GitHub + Railw
 
 ---
 
-## 7. Project Documentation
+## 7. Project Documentation & ERD
 
-- [Architecture & RBAC Matrix](docs/ARCHITECTURE.md)
+```mermaid
+erDiagram
+    USERS ||--o{ SHIPMENTS : "customer_id / created_by"
+    USERS ||--o{ TRACKING_EVENTS : "recorded_by"
+    USERS ||--o{ SHIPMENT_EXCEPTIONS : "reported_by / resolved_by"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ AUDIT_LOGS : "performs"
+
+    CARRIERS ||--o{ SHIPMENTS : "transports"
+    LOCATIONS ||--o{ SHIPMENTS : "origin_location_id / destination_location_id"
+    LOCATIONS ||--o{ TRACKING_EVENTS : "checkpoint"
+
+    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "contains"
+    SHIPMENTS ||--o{ TRACKING_EVENTS : "logs history"
+    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "experiences"
+    SHIPMENTS ||--o{ NOTIFICATIONS : "triggers"
+```
+
 - [ERD & Data Dictionary](docs/ERD_AND_DATA_DICTIONARY.md)
+- [Architecture & RBAC Matrix](docs/ARCHITECTURE.md)
 - [REST API Documentation](docs/API_DOCUMENTATION.md)
 - [Postman Collection (v2.1)](docs/SAMOSIR_CARGO.postman_collection.json)
 - [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
